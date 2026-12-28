@@ -1,0 +1,97 @@
+{
+ "generated": "2026-07-02T22:40:31",
+ "purpose": "実験A step3: race_id修正 v1 vs v2 モデル品質(複勝圏AUC/Brier/3着内logloss)",
+ "target": "top3 (着順<=3)",
+ "note": "v1=_ov_pred(axis-stack-v1), v2=_ov_pred_v2(axis-stack-v2, race_id衝突481→76修正)。共通(日付,場所,R,馬番)かつ確定着順ありの同一標本で比較。p_himoは市場ブレンドαの入力=実験Aの主対象, p_axisは本番賭けモデル。",
+ "n_v1": 14969,
+ "n_v2": 7762,
+ "n_common_keys": 7762,
+ "windows": [
+  {
+   "window": "select_2026-03..04",
+   "months": [
+    "202603",
+    "202604"
+   ],
+   "n_common": 7707,
+   "base_rate_top3": 0.2132,
+   "p_himo": {
+    "v1": {
+     "auc": 0.7944536528199109,
+     "brier": 0.1345503173790061,
+     "logloss": 0.41959032451845696
+    },
+    "v2": {
+     "auc": 0.7946800370003388,
+     "brier": 0.13454727166861297,
+     "logloss": 0.41936920916926873
+    },
+    "delta_v2_minus_v1": {
+     "auc": 0.000226,
+     "brier": -3e-06,
+     "logloss": -0.000221
+    }
+   },
+   "p_axis": {
+    "v1": {
+     "auc": 0.835461910046138,
+     "brier": 0.12328074521863241,
+     "logloss": 0.38559066277591714
+    },
+    "v2": {
+     "auc": 0.8357770713525198,
+     "brier": 0.12332985347476319,
+     "logloss": 0.3857192975670244
+    },
+    "delta_v2_minus_v1": {
+     "auc": 0.000315,
+     "brier": 4.9e-05,
+     "logloss": 0.000129
+    }
+   }
+  },
+  {
+   "window": "confirm_2026-05..06",
+   "months": [
+    "202605",
+    "202606"
+   ],
+   "n_common": 0,
+   "base_rate_top3": null,
+   "p_himo": {
+    "v1": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    },
+    "v2": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    },
+    "delta_v2_minus_v1": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    }
+   },
+   "p_axis": {
+    "v1": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    },
+    "v2": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    },
+    "delta_v2_minus_v1": {
+     "auc": null,
+     "brier": null,
+     "logloss": null
+    }
+   }
+  }
+ ]
+}

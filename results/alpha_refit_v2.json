@@ -1,0 +1,95 @@
+{
+ "generated": "2026-07-02T22:40:42",
+ "experiment": "実験A: race_id修正済みv2モデルの再学習→予測再生成→α再フィット(モデル単独の道の最終判定)",
+ "criterion": "α_v2>=0.05 かつ 選択窓尤度が純市場(α=0)より内点で改善 → 道OPEN; それ未満 → CLOSED",
+ "alpha_open_threshold": 0.05,
+ "alpha_v1": 0.0,
+ "alpha_v2": 0.0,
+ "alpha_v1_adopted": "global",
+ "alpha_v2_adopted": "banded",
+ "n_races_select": 544,
+ "loglik_v2": {
+  "avg_pure_model": -6.399585425674433,
+  "avg_pure_market": -5.925851907518305,
+  "avg_best_global": -5.925851907518305,
+  "avg_gain_vs_market": 0.0,
+  "avg_gain_vs_model": 0.4737335181561277
+ },
+ "loglik_v1": {
+  "avg_pure_model": -6.399657350695045,
+  "avg_pure_market": -5.925851907518305,
+  "avg_best_global": -5.925851907518305
+ },
+ "model_quality_v1_vs_v2": {
+  "select_2026-03..04": {
+   "n_common": 7707,
+   "p_himo_delta": {
+    "auc": 0.000226,
+    "brier": -3e-06,
+    "logloss": -0.000221
+   },
+   "p_axis_delta": {
+    "auc": 0.000315,
+    "brier": 4.9e-05,
+    "logloss": 0.000129
+   },
+   "p_himo_v1": {
+    "auc": 0.7944536528199109,
+    "brier": 0.1345503173790061,
+    "logloss": 0.41959032451845696
+   },
+   "p_himo_v2": {
+    "auc": 0.7946800370003388,
+    "brier": 0.13454727166861297,
+    "logloss": 0.41936920916926873
+   },
+   "p_axis_v1": {
+    "auc": 0.835461910046138,
+    "brier": 0.12328074521863241,
+    "logloss": 0.38559066277591714
+   },
+   "p_axis_v2": {
+    "auc": 0.8357770713525198,
+    "brier": 0.12332985347476319,
+    "logloss": 0.3857192975670244
+   }
+  },
+  "confirm_2026-05..06": {
+   "n_common": 0,
+   "p_himo_delta": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   },
+   "p_axis_delta": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   },
+   "p_himo_v1": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   },
+   "p_himo_v2": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   },
+   "p_axis_v1": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   },
+   "p_axis_v2": {
+    "auc": null,
+    "brier": null,
+    "logloss": null
+   }
+  }
+ },
+ "door_open": false,
+ "verdict": "CLOSED(モデル単独の道クローズ)",
+ "confirmation_bt": "省略(α_v2≈0=端点解のためクローズ判定。確認窓は温存=凍結規律)",
+ "note": "α=1純モデル,α=0純市場。α_v2が0.05未満の端点解なら、race_id構造バグ修正後もp_himoは市場複勝インプライドに情報を足せない=モデル単独の道は正式クローズ。"
+}

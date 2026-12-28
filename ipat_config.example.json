@@ -1,0 +1,17 @@
+{
+  "_README": "このファイルを ipat_config.json にコピーして、自分の即PAT情報と上限額を入れてください。★ipat_config.json はチャットに貼らない/共有しないこと(暗証番号を含むため)。空欄のままにした認証項目は実行時にその都度プロンプトで尋ねます(より安全)。",
+
+  "inet_id": "",
+  "kanyusha_bango": "",
+  "pin": "",
+  "pars_bango": "",
+
+  "safety": {
+    "dry_run_default": true,
+    "max_yen_per_bet": 10000,
+    "max_yen_per_run": 30000,
+    "max_bets_per_run": 12,
+    "headful": true,
+    "require_typed_total_confirm": true
+  }
+}

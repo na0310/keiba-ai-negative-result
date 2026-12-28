@@ -1,0 +1,70 @@
+# ===== 公開リポジトリ用 .gitignore =====
+# 方針: データ・学習済みモデル・購入履歴・認証情報は絶対にコミットしない(再配布不可と仮定)
+
+# --- 認証情報 ---
+ipat_config.json
+*.env
+.env*
+secrets*
+*credential*
+
+# --- ライセンスデータ(JRA-VAN DataLab / TARGET frontier / 電通大マスターズ配布データ) ---
+all3.csv
+all2.csv
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.cond
+Time_Series_Odds*/
+data-*/
+AI競馬予想マスターズ/
+ts_cache/
+assembled/
+jv_*.txt
+
+# --- 学習済みモデル・キャッシュ(派生物) ---
+*.pkl
+.keiba_ai_models*
+*.joblib
+*.npy
+*.npz
+
+# --- 購入履歴・運用ログ(個人情報) ---
+bet_log*.csv
+bet_orders*.csv
+ipat_bets*.csv
+opinions*.csv
+weekly_races.csv
+settle_history.csv
+run_manifest.csv
+.odds_watcher_races.json
+ipat_recon*/
+*.warmbak
+*.r[0-9]*
+*quarantine*
+
+# --- バックアップ・旧版・生成物 ---
+_backup_*/
+archive/
+アーカイブ*
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.spyproject/
+.DS_Store
+Thumbs.db
+
+# --- ローカル出力(再生成可能) ---
+results/*_usage_*.txt
+results/_r*_*
+cache_*
+*.log
+!results/_btp_4mo.log
+
+# --- 安全網(誤って混入しやすい型) ---
+# TARGET出馬表CSV(例: 627hakodate1.csv)
+[0-9][0-9][0-9]*[0-9].csv
+*.png
+*.html
+*.zip

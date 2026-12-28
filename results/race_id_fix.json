@@ -1,0 +1,38 @@
+{
+  "task": "T3 F-06 race_id衝突解消",
+  "date": "2026-07-02",
+  "file_edited": "keiba_ai_v10.py (preprocess_train race_id, line ~404) + 検証utility",
+  "model_version": "axis-stack-v1 -> axis-stack-v2 (keiba_ai.py:65)",
+  "discriminator_column": {
+    "found": true,
+    "used": [
+      "芝・ダ",
+      "頭数"
+    ],
+    "rejected": {
+      "馬連/３連複/３連単": "払戻列=1~3着行のみ値ありNaN多数→レース単位でなく使用不可(max群2に過剰分割)",
+      "コース区分": "芝レースのみ値あり(ダはNaN52%)。fillna後は残存76群に無寄与。分割競走は同区分のため不可分",
+      "開催": "当日全レース同値でレース番号を含まず無寄与",
+      "R番号/発走時刻/レースID": "all3.csv 71列に存在せず"
+    }
+  },
+  "env_gotcha": "この環境のstr系dtypeでは astype(str) が欠損を<NA>化し連結で伝播。追加列は fillna(\"\") 必須(初回計測でコース区分NaN伝播により偽の16群を観測→是正)",
+  "groups_over18_before": 481,
+  "groups_over18_after": 76,
+  "max_group_size_before": 48,
+  "max_group_size_after": 36,
+  "rows_in_over18_before": 14317,
+  "rows_in_over18_after": 2288,
+  "races_before": 15228,
+  "races_after": 15658,
+  "legit_single_races_oversplit": 0,
+  "legit_split_are_correct": "14件は基底が2レース(例 ダ11頭+芝7頭=18)を融合していたもので正しい分離。真の単一レース破壊は0",
+  "odds_rank_changed_rows_total": 11893,
+  "odds_rank_changed_pct": 5.46,
+  "odds_rank_changed_within_collision": 11671,
+  "residual_76_groups_nature": "真の分割競走(同日同名・同芝ダ・同距離・同頭数の2組)。払戻/レース番号/発走時刻以外に判別列が無く原理的に不可分",
+  "residual_full_resolution_path": "TARGET 263列再エクスポート(racekey/レース番号付) or jv_race.db 5年拡張によるracekey付き学習データ再構築が唯一の完全解",
+  "validation_added": "preprocess_train内で>18頭群を集計→警告print。KEIBA_STRICT=1時のみassert(本番GUI保護のためハードassertは既定無効)",
+  "note_no_headcount_defense": "race_id構成に頭数系の過剰防御は入れず(過剰設計禁止)。頭数は判別列としてのみ使用",
+  "model_retrain": "本タスクではAUC/ROI再計測せず。次回予想実行/月次BTでキャッシュ(.keiba_ai_models*.pkl)無効化→再学習で自然反映"
+}

@@ -1,0 +1,23 @@
+{
+  "task": "B06 / F-08 完結 — 複勝実払戻BT 93.8% への95%CI付与",
+  "source_log": "assembled/_btp_4mo.log",
+  "period": "2026-03..06 (33営業日, gate=0.75 × 軸AI上位3 × EV配分, リークフリー月次walk-forward)",
+  "point_roi": 0.938069,
+  "point_roi_pct": 93.81,
+  "ci95_low": 0.834075,
+  "ci95_high": 1.043421,
+  "ci95_low_pct": 83.41,
+  "ci95_high_pct": 104.34,
+  "boot_mean_roi": 0.936702,
+  "n_days": 33,
+  "n_points": 501,
+  "n_hits": 300,
+  "total_invested": 1602600,
+  "total_returned": 1503350,
+  "method": "日次クラスタ・ブートストラップ(day-block bootstrap): 日をクラスタとし33日を置換ありでリサンプル、各反復で ROI=Σ戻/Σ投 を集計、10000反復の 2.5/97.5 パーセンタイル(線形補間)を95%CIとする。seed固定。",
+  "n_boot": 10000,
+  "seed": 20260703,
+  "deficit_statistically_confirmed": false,
+  "verdict": "CI上限>=100% → 100%到達を棄却できない",
+  "generated": "2026-07-03"
+}
